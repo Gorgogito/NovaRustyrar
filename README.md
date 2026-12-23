@@ -1,179 +1,96 @@
-<p align="center"><img src=".github/assets/logo.png" width="104" alt="RustyRAR logo"></p>
+<p align="center"><img src=".github/assets/logo.png" width="104" alt="Logo de NovaRustyrar"></p>
 
-<h1 align="center">RustyRAR</h1>
+<h1 align="center">NovaRustyrar</h1>
 
-<p align="center"><b>A fast, memory-safe archive manager for Windows and Linux.</b><br>
-Written in Rust. <a href="#linux">Build the native Linux app</a>.</p>
+<p align="center"><b>Compresor y descompresor de archivos para Windows y Linux, en español.</b><br>
+Escrito en Rust. Libre y gratuito, sin anuncios ni telemetría.</p>
 
-<p align="center">
-  <a href="https://github.com/Sujalx77/Rustyrar/releases/latest"><img src="https://img.shields.io/github/v/release/Sujalx77/Rustyrar?label=version&color=c2410c" alt="Latest release"></a>
-  <a href="https://github.com/Sujalx77/Rustyrar/releases"><img src="https://img.shields.io/github/downloads/Sujalx77/Rustyrar/total?label=downloads&color=c2410c" alt="Total downloads"></a>
-  <a href="https://github.com/Sujalx77/Rustyrar/stargazers"><img src="https://img.shields.io/github/stars/Sujalx77/Rustyrar?style=flat&label=stars&color=c2410c" alt="GitHub stars"></a>
-  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-c2410c" alt="Windows 10 and 11">
-  <img src="https://img.shields.io/badge/Rust-Tauri%20v2-c2410c" alt="Built with Rust and Tauri v2">
-  <img src="https://img.shields.io/badge/license-MIT-c2410c" alt="MIT license">
-</p>
+## Qué hace
 
-<p align="center">
-  <img src=".github/assets/hero.png" alt="RustyRAR browsing a ZIP archive with compression ratios, archive scope filters, and action toolbar">
-</p>
+- Abre y explora archivos comprimidos sin extraerlos.
+- Extrae todo "aquí", en una carpeta o donde elijas, con extracción inteligente.
+- Crea archivos comprimidos y verifica su integridad.
+- Agrega opciones al clic derecho del Explorador de Windows.
+- Bloquea rutas maliciosas dentro de los archivos (protección Zip-Slip).
 
-<div align="center">
+La interfaz está en español latinoamericano (Perú) de forma predeterminada. Se puede cambiar de idioma en **Opciones → Idioma**.
 
-### Download
+## Formatos
 
-| | Windows x64 |
-| --- | --- |
-| **Installer (Recommended)** | [RustyRAR-v0.3.1-windows-x64-setup.exe](https://github.com/Sujalx77/Rustyrar/releases/latest/download/RustyRAR-v0.3.1-windows-x64-setup.exe) |
-| **Portable Bundle** | [RustyRAR-v0.3.1-windows-x64.zip](https://github.com/Sujalx77/Rustyrar/releases/latest/download/RustyRAR-v0.3.1-windows-x64.zip) |
-| **GUI Binary Only** | [rustyrar-desktop.exe](https://github.com/Sujalx77/Rustyrar/releases/latest/download/rustyrar-desktop.exe) |
-| **CLI Binary Only** | [rustyrar.exe](https://github.com/Sujalx77/Rustyrar/releases/latest/download/rustyrar.exe) |
-
-[All releases](https://github.com/Sujalx77/Rustyrar/releases) · [SHA-256 checksums](https://github.com/Sujalx77/Rustyrar/releases/latest/download/SHA256SUMS.txt)
-
-</div>
-
-> [!IMPORTANT]
-> RustyRAR is published only here on [GitHub Releases](https://github.com/Sujalx77/Rustyrar/releases). The installer runs per-user without requiring administrator privileges, adds Start Menu shortcuts, registers **"Open with RustyRAR"** in Windows Explorer, and supports **in-app one-click updates**.
-
-<table align="center">
-  <tr>
-    <td align="center" width="25%"><h3>8+</h3>archive formats<br><sub>ZIP, RAR, 7Z, TAR, GZ, ZST</sub></td>
-    <td align="center" width="25%"><h3>1 MB</h3>buffered ZIP I/O<br><sub>+ Rayon &amp; multi-threaded Zstd</sub></td>
-    <td align="center" width="25%"><h3>AES-256</h3>encrypted archives<br><sub>create &amp; extract safely</sub></td>
-    <td align="center" width="25%"><h3>0</h3>ads, popups, or telemetry<br><sub>free and open source</sub></td>
-  </tr>
-</table>
-
-## Standalone Extraction Box
-
-Right-click any archive in Windows Explorer and choose **Extract Here**, **Extract to Folder**, or **Compress with RustyRAR** to launch a compact, WinRAR-style progress box without opening the full window — complete with **Elapsed time**, **Time left (ETA)**, live **Speed**, **Background**, **Pause / Resume**, and **Cancel**.
-
-<p align="center">
-  <img src=".github/assets/extract-box.png" width="44%" alt="RustyRAR standalone compact extraction progress window">
-  &nbsp;&nbsp;
-  <img src=".github/assets/extract-done.png" width="44%" alt="RustyRAR standalone extraction completed window">
-</p>
-
-## Why RustyRAR
-
-- **Clean, non-freezing UI.** Compression, extraction, previews, and integrity checks run off the UI thread with instant **Pause / Resume** and cooperative **Cancel**.
-- **Built-in one-click updates.** RustyRAR checks GitHub Releases silently on startup, notifies you in the title bar when a new version is available, and updates itself in-place from **Settings -> Updates**.
-- **Supported archives only.** The disk browser hides unrelated files (images, videos, etc.) so folders stay focused on archives you can open and extract.
-- **Quick Look preview.** Inspect text, source code, images, or binary hex dumps right inside an archive before extracting.
-- **Drag and drop both ways.** Drop archives to open them, drop files/folders to compress them, or drag selected archive entries straight out to Windows Explorer.
-- **Zip-Slip protection.** Every extracted path is strictly sanitized against `..`, drive letters, UNC paths, NUL bytes, Windows reserved device names, and escaping symlinks.
-- **Native Windows shell integration.** Reversible per-user (HKCU) right-click menu entries (**Open with RustyRAR**, **Extract Here**, **Extract to Folder**, **Compress with RustyRAR**) plus registration inside Windows' native **Open with...** dialog.
-
-## Supported Formats
-
-| Format | Browse & Preview | Extract | Create | AES-256 Encryption |
+| Formato | Ver contenido | Extraer | Crear | Cifrado AES-256 |
 | --- | :---: | :---: | :---: | :---: |
-| `.zip` | Yes | Yes | Yes | Create & Extract |
-| `.7z` | Yes | Yes | Yes | Create & Extract |
-| `.rar` | Yes | Yes | Extract-only* | Extract |
-| `.tar` | Yes | Yes | Yes | - |
-| `.tar.gz` / `.tgz` | Yes | Yes | Yes | - |
-| `.tar.zst` / `.tzst` | Yes | Yes | Yes | - |
-| `.gz` | Yes | Yes | Yes | - |
-| `.zst` | Yes | Yes | Yes | - |
+| `.zip` | Sí | Sí | Sí | Crear y extraer |
+| `.7z` | Sí | Sí | Sí | Crear y extraer |
+| `.rar` | Sí | Sí | Solo con `Rar.exe`* | Extraer |
+| `.tar`, `.tar.gz`, `.tar.zst` | Sí | Sí | Sí | - |
+| `.gz`, `.zst` | Sí | Sí | Sí | - |
 
-<sub>*RAR creation uses a proprietary format; use `.7z` or `.zip` when creating archives.</sub>
+<sub>* Para crear `.rar` se necesita el `Rar.exe` de WinRAR, que es un programa propietario con su propia licencia. Es opcional.</sub>
 
-## Desktop vs CLI
+## Compilar en Windows
 
-Both executables share the same Rust engine (`rustyrar-core`):
-
-- **`rustyrar-desktop.exe`** — Visual desktop explorer, preview pane, drag-and-drop, standalone extraction box, themes (Light / Dark / Soft Gray), and built-in updater.
-- **`rustyrar.exe`** — Fast, zero-dependency terminal CLI for scripts and automation.
+Necesitas Rust estable (MSVC) y, para generar el instalador, NSIS 3.x.
 
 ```powershell
-rustyrar.exe list bundle.zip
-rustyrar.exe create backup.zip .\folder --level maximum --password "secret"
-rustyrar.exe extract bundle.7z --to-folder
-rustyrar.exe extract bundle.rar --here
-rustyrar.exe test bundle.zip
+cargo build --release --locked --manifest-path crates/novarustyrar-native/Cargo.toml
+cargo build --release --locked -p novarustyrar-cli
+crates\novarustyrar-native\target\release\novarustyrar-desktop.exe
 ```
 
-## Workspace Layout
+Instalador (opcional):
 
-```text
-crates/rustyrar-core   Standalone Rust archive, encryption & security engine
-crates/rustyrar-cli    Standalone command-line tool (rustyrar.exe)
-desktop/               Tauri v2 + React + TypeScript + Tailwind + shadcn/ui + GSAP GUI
-scripts/               NSIS Windows installer & HKCU context menu scripts
-design-system/         Color, spacing, and typography tokens
-docs/                  Brand guidelines
+```powershell
+makensis scripts\installer.nsi
 ```
 
-## Building from Source
+## Compilar en Linux
 
-### Linux
-
-The native desktop app uses eframe on Wayland or X11. It has its own Cargo
-workspace. Build it from the repository root with stable Rust, a C/C++ toolchain,
-pkg-config and the development files for bzip2 and xkbcommon. At runtime use
-an OpenGL driver and xdg-desktop-portal with a file chooser backend (e.g.
-xdg-desktop-portal-kde on Plasma). Windows Explorer integration and the Windows
-installer updater are unavailable on Linux.
+Necesitas Rust estable, un compilador de C/C++, `pkg-config` y los archivos de desarrollo de `bzip2` y `xkbcommon`. Para ejecutar, un controlador OpenGL y `xdg-desktop-portal` con selector de archivos. La integración con el Explorador y la actualización automática solo están en Windows.
 
 ```sh
-cargo build --release --locked --manifest-path crates/rustyrar-native/Cargo.toml
-cargo build --release --locked -p rustyrar-cli
-crates/rustyrar-native/target/release/rustyrar-desktop
-```
+cargo build --release --locked --manifest-path crates/novarustyrar-native/Cargo.toml
+cargo build --release --locked -p novarustyrar-cli
 
-For optional desktop integration, ensure `~/.local/bin` is on your desktop
-session's PATH. These commands add a launcher and an **Open With** entry.
-
-```sh
-install -Dm755 crates/rustyrar-native/target/release/rustyrar-desktop ~/.local/bin/rustyrar-desktop
-install -Dm755 target/release/rustyrar ~/.local/bin/rustyrar
-install -Dm644 desktop/src-tauri/icons/128x128.png ~/.local/share/icons/hicolor/128x128/apps/dev.rustyrar.app.png
-install -Dm644 scripts/dev.rustyrar.app.desktop ~/.local/share/applications/dev.rustyrar.app.desktop
+install -Dm755 crates/novarustyrar-native/target/release/novarustyrar-desktop ~/.local/bin/novarustyrar-desktop
+install -Dm755 target/release/novarustyrar ~/.local/bin/novarustyrar
+install -Dm644 assets/icons/128x128.png ~/.local/share/icons/hicolor/128x128/apps/dev.novarustyrar.app.png
+install -Dm644 scripts/dev.novarustyrar.app.desktop ~/.local/share/applications/dev.novarustyrar.app.desktop
 update-desktop-database ~/.local/share/applications
 ```
 
-Run the core tests and, in a graphical session, the native ZIP round-trip test.
-The latter opens and closes two progress windows.
-
-```sh
-cargo test --locked -p rustyrar-core -p rustyrar-cli
-cargo test --release --locked --manifest-path crates/rustyrar-native/Cargo.toml --test linux -- --ignored
-```
-
-### Windows (Tauri)
-
-Requires Windows 10/11, Rust (stable), Node.js, and optionally NSIS 3.x for the installer:
+## Línea de comandos
 
 ```powershell
-cd desktop
-npm install
-npm run build
-cd ..
-cargo test --workspace
-cargo build --release -p rustyrar-cli -p rustyrar-desktop
-makensis scripts\installer.nsi
+novarustyrar.exe list paquete.zip
+novarustyrar.exe create respaldo.zip .\carpeta --level maximum --password "clave"
+novarustyrar.exe extract paquete.7z --to-folder
+novarustyrar.exe extract paquete.rar --here
+novarustyrar.exe test respaldo.zip
 ```
-## Star History
 
-<a href="https://www.star-history.com/?repos=sujalx77%2Frustyrar&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=sujalx77/rustyrar&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=sujalx77/rustyrar&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=sujalx77/rustyrar&type=date&legend=top-left" />
- </picture>
-</a>
+## Pruebas
 
-## Privacy
+```powershell
+cargo test --locked -p novarustyrar-core -p novarustyrar-cli
+cargo test --locked --manifest-path crates/novarustyrar-native/Cargo.toml
+```
 
-RustyRAR runs 100% offline with zero accounts, analytics, or telemetry. It connects online only to check `github.com/Sujalx77/Rustyrar/releases/latest` for updates (and to download the official installer when you click **Update now**).
+## Estructura
 
-## Acknowledgements
+```text
+crates/novarustyrar-core     Motor de compresión, cifrado y seguridad
+crates/novarustyrar-cli      Herramienta de línea de comandos
+crates/novarustyrar-native   Aplicación de escritorio
+assets/                      Iconos
+scripts/                     Instalador y menú contextual
+```
 
-UI structure, spacing rhythm, and surface tokens are inspired by [Arke](https://github.com/Koimsurai/Arke). Built with Rust, Tauri v2, React, Tailwind CSS, shadcn/ui, GSAP, `zip`, `flate2`, `tar`, `sevenz-rust`, `zstd`, `unrar`, and `rayon`.
+## Privacidad
 
-## Author & License
+No recopila datos. Solo se conecta a internet para buscar actualizaciones en `github.com/Gorgogito/NovaRustyrar/releases`.
 
-- **Author:** [Sujalx7](https://github.com/Sujalx77)
-- **License:** MIT
+## Créditos y licencia
+
+NovaRustyrar se basa en [RustyRAR](https://github.com/Sujalx77/Rustyrar), de [Sujalx7](https://github.com/Sujalx77). Licencia MIT: puedes usarlo, copiarlo y modificarlo libremente, conservando el aviso de copyright de [LICENSE](LICENSE).
+
+La extracción de RAR usa la librería `unrar`, cuya licencia permite extraer pero no recrear el algoritmo de compresión RAR.

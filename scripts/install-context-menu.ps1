@@ -1,4 +1,4 @@
-param(
+﻿param(
     [Parameter(Mandatory = $false)]
     [string]$ExecutablePath = ""
 )
@@ -7,10 +7,11 @@ $ErrorActionPreference = "Stop"
 
 if ([string]::IsNullOrWhiteSpace($ExecutablePath)) {
     $candidates = @(
-        (Join-Path $PSScriptRoot "..\target\release\rustyrar-desktop.exe"),
-        (Join-Path $PSScriptRoot "..\target\debug\rustyrar-desktop.exe"),
-        (Join-Path $PSScriptRoot "..\target\release\rustyrar.exe"),
-        (Join-Path $PSScriptRoot "..\target\debug\rustyrar.exe")
+        (Join-Path $PSScriptRoot "..\crates\novarustyrar-native\target\release\novarustyrar-desktop.exe"),
+        (Join-Path $PSScriptRoot "..\target\release\novarustyrar-desktop.exe"),
+        (Join-Path $PSScriptRoot "..\target\debug\novarustyrar-desktop.exe"),
+        (Join-Path $PSScriptRoot "..\target\release\novarustyrar.exe"),
+        (Join-Path $PSScriptRoot "..\target\debug\novarustyrar.exe")
     )
     foreach ($c in $candidates) {
         if (Test-Path -LiteralPath $c) {
@@ -21,7 +22,7 @@ if ([string]::IsNullOrWhiteSpace($ExecutablePath)) {
 }
 
 if ([string]::IsNullOrWhiteSpace($ExecutablePath) -or -not (Test-Path -LiteralPath $ExecutablePath)) {
-    throw "RustyRAR executable not found. Build the project first or pass -ExecutablePath."
+    throw "No se encontró el ejecutable de NovaRustyrar. Compila el proyecto o usa -ExecutablePath."
 }
 
 $hkcu = [Microsoft.Win32.Registry]::CurrentUser
@@ -38,29 +39,29 @@ function Set-ShellCommand([string]$subKey, [string]$label, [string]$cmd) {
     $cmdKey.Dispose()
 }
 
-Set-ShellCommand "Software\Classes\*\shell\RustyRAR.Compress" "Compress with RustyRAR" "`"$ExecutablePath`" create `"%1.zip`" `"%1`""
-Set-ShellCommand "Software\Classes\Directory\shell\RustyRAR.Compress" "Compress with RustyRAR" "`"$ExecutablePath`" create `"%1.zip`" `"%1`""
+Set-ShellCommand "Software\Classes\*\shell\NovaRustyrar.Compress" "Comprimir con NovaRustyrar" "`"$ExecutablePath`" create `"%1.zip`" `"%1`""
+Set-ShellCommand "Software\Classes\Directory\shell\NovaRustyrar.Compress" "Comprimir con NovaRustyrar" "`"$ExecutablePath`" create `"%1.zip`" `"%1`""
 
 # Register in Windows native "Open with..." dialog for archive extensions
-$appKey = $hkcu.CreateSubKey("Software\Classes\Applications\rustyrar-desktop.exe", $true)
-$appKey.SetValue("FriendlyAppName", "RustyRAR")
+$appKey = $hkcu.CreateSubKey("Software\Classes\Applications\novarustyrar-desktop.exe", $true)
+$appKey.SetValue("FriendlyAppName", "NovaRustyrar")
 $appKey.Dispose()
-$appIcon = $hkcu.CreateSubKey("Software\Classes\Applications\rustyrar-desktop.exe\DefaultIcon", $true)
+$appIcon = $hkcu.CreateSubKey("Software\Classes\Applications\novarustyrar-desktop.exe\DefaultIcon", $true)
 $appIcon.SetValue("", $icon)
 $appIcon.Dispose()
-$appCmd = $hkcu.CreateSubKey("Software\Classes\Applications\rustyrar-desktop.exe\shell\open\command", $true)
+$appCmd = $hkcu.CreateSubKey("Software\Classes\Applications\novarustyrar-desktop.exe\shell\open\command", $true)
 $appCmd.SetValue("", "`"$ExecutablePath`" `"%1`"")
 $appCmd.Dispose()
-Set-ShellCommand "Software\Classes\Applications\rustyrar-desktop.exe\shell\RustyRAR.ExtractHere" "Extract Here (RustyRAR)" "`"$ExecutablePath`" extract --here `"%1`""
-Set-ShellCommand "Software\Classes\Applications\rustyrar-desktop.exe\shell\RustyRAR.ExtractFolder" "Extract to Folder (RustyRAR)" "`"$ExecutablePath`" extract --to-folder `"%1`""
-$supKey = $hkcu.CreateSubKey("Software\Classes\Applications\rustyrar-desktop.exe\SupportedTypes", $true)
+Set-ShellCommand "Software\Classes\Applications\novarustyrar-desktop.exe\shell\NovaRustyrar.ExtractHere" "Extraer aquí (NovaRustyrar)" "`"$ExecutablePath`" extract --here `"%1`""
+Set-ShellCommand "Software\Classes\Applications\novarustyrar-desktop.exe\shell\NovaRustyrar.ExtractFolder" "Extraer en una carpeta (NovaRustyrar)" "`"$ExecutablePath`" extract --to-folder `"%1`""
+$supKey = $hkcu.CreateSubKey("Software\Classes\Applications\novarustyrar-desktop.exe\SupportedTypes", $true)
 
 foreach ($ext in @(".zip", ".rar", ".7z", ".tar", ".gz", ".tgz", ".zst")) {
     $supKey.SetValue($ext, "")
-    Set-ShellCommand "Software\Classes\SystemFileAssociations\$ext\shell\RustyRAR.Open" "Open with RustyRAR" "`"$ExecutablePath`" `"%1`""
-    Set-ShellCommand "Software\Classes\SystemFileAssociations\$ext\shell\RustyRAR.ExtractHere" "Extract Here (RustyRAR)" "`"$ExecutablePath`" extract --here `"%1`""
-    Set-ShellCommand "Software\Classes\SystemFileAssociations\$ext\shell\RustyRAR.ExtractFolder" "Extract to Folder (RustyRAR)" "`"$ExecutablePath`" extract --to-folder `"%1`""
+    Set-ShellCommand "Software\Classes\SystemFileAssociations\$ext\shell\NovaRustyrar.Open" "Abrir con NovaRustyrar" "`"$ExecutablePath`" `"%1`""
+    Set-ShellCommand "Software\Classes\SystemFileAssociations\$ext\shell\NovaRustyrar.ExtractHere" "Extraer aquí (NovaRustyrar)" "`"$ExecutablePath`" extract --here `"%1`""
+    Set-ShellCommand "Software\Classes\SystemFileAssociations\$ext\shell\NovaRustyrar.ExtractFolder" "Extraer en una carpeta (NovaRustyrar)" "`"$ExecutablePath`" extract --to-folder `"%1`""
 }
 $supKey.Dispose()
 
-Write-Host "Registered RustyRAR per-user Explorer context menus & Open With (HKCU) using $ExecutablePath"
+Write-Host "Se registró el menú contextual de NovaRustyrar para tu usuario con $ExecutablePath"

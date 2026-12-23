@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=NovaRustyrar
+GenericName=Gestor de archivos comprimidos
+Exec=novarustyrar-desktop %f
+Icon=dev.novarustyrar.app
+Terminal=false
+Categories=Utility;Archiving;
+MimeType=application/zip;application/vnd.rar;application/x-7z-compressed;application/x-tar;application/gzip;application/x-compressed-tar;application/zstd;application/x-zstd-compressed-tar;

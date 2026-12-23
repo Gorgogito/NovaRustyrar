@@ -1,4 +1,4 @@
-# RustyRAR Brand Guidelines v1.0
+# NovaRustyrar Brand Guidelines v1.0
 
 ## Quick Reference
 - **Primary Color:** `#C2410C` (Light) / `#FB923C` (Dark) — Rust Signal Orange (aligned with Arke)

@@ -1,4 +1,4 @@
-; RustyRAR Windows Installer (per-user NSIS script — no UAC required)
+﻿; NovaRustyrar Windows Installer (per-user NSIS script — no UAC required)
 Unicode True
 !include "MUI2.nsh"
 !include "LogicLib.nsh"
@@ -8,27 +8,27 @@ Unicode True
   !define APP_VERSION "0.3.5"
 !endif
 !ifndef OUT_FILE
-  !define OUT_FILE "..\target\release\RustyRAR-v${APP_VERSION}-windows-x64-setup.exe"
+  !define OUT_FILE "..\target\release\NovaRustyrar-v${APP_VERSION}-windows-x64-setup.exe"
 !endif
 
-!define APP_NAME "RustyRAR"
-!define APP_PUBLISHER "Sujalx7"
-!define APP_URL "https://github.com/Sujalx77/Rustyrar"
-!define APP_EXE "rustyrar-desktop.exe"
-!define UNINSTALL_REG "Software\Microsoft\Windows\CurrentVersion\Uninstall\RustyRAR"
+!define APP_NAME "NovaRustyrar"
+!define APP_PUBLISHER "Gorgogito"
+!define APP_URL "https://github.com/Gorgogito/NovaRustyrar"
+!define APP_EXE "novarustyrar-desktop.exe"
+!define UNINSTALL_REG "Software\Microsoft\Windows\CurrentVersion\Uninstall\NovaRustyrar"
 
 Name "${APP_NAME} ${APP_VERSION}"
 OutFile "${OUT_FILE}"
-InstallDir "$LOCALAPPDATA\Programs\RustyRAR"
+InstallDir "$LOCALAPPDATA\Programs\NovaRustyrar"
 InstallDirRegKey HKCU "${UNINSTALL_REG}" "InstallLocation"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 
-!define MUI_ICON "..\desktop\src-tauri\icons\icon.ico"
-!define MUI_UNICON "..\desktop\src-tauri\icons\icon.ico"
+!define MUI_ICON "..\assets\icons\icon.ico"
+!define MUI_UNICON "..\assets\icons\icon.ico"
 !define MUI_ABORTWARNING
 !define MUI_FINISHPAGE_RUN "$INSTDIR\${APP_EXE}"
-!define MUI_FINISHPAGE_RUN_TEXT "Launch ${APP_NAME}"
+!define MUI_FINISHPAGE_RUN_TEXT "Abrir ${APP_NAME}"
 
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_COMPONENTS
@@ -39,18 +39,19 @@ SetCompressor /SOLID lzma
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 
-!insertmacro MUI_LANGUAGE "English"
+!insertmacro MUI_LANGUAGE "SpanishInternational"
 
-Section "!${APP_NAME} (Core Application)" SecCore
+Section "!${APP_NAME} (aplicación principal)" SecCore
   SectionIn RO
 
   ; Ensure any previous running instance is closed cleanly before overwriting binaries
   nsExec::ExecToLog 'taskkill /F /IM "${APP_EXE}"'
 
   SetOutPath "$INSTDIR"
-  File "..\target\release\rustyrar-desktop.exe"
-  File "..\target\release\rustyrar.exe"
+  File "..\crates\novarustyrar-native\target\release\novarustyrar-desktop.exe"
+  File "..\target\release\novarustyrar.exe"
   File "..\README.md"
+  File "..\LICENSE"
 
   SetOutPath "$INSTDIR\scripts"
   File "install-context-menu.ps1"
@@ -60,7 +61,7 @@ Section "!${APP_NAME} (Core Application)" SecCore
   CreateDirectory "$SMPROGRAMS\${APP_NAME}"
   Delete "$SMPROGRAMS\${APP_NAME}\${APP_NAME}.lnk"
   CreateShortCut "$SMPROGRAMS\${APP_NAME}\${APP_NAME}.lnk" "$INSTDIR\${APP_EXE}" "" "$INSTDIR\${APP_EXE}" 0
-  CreateShortCut "$SMPROGRAMS\${APP_NAME}\Uninstall ${APP_NAME}.lnk" "$INSTDIR\Uninstall.exe"
+  CreateShortCut "$SMPROGRAMS\${APP_NAME}\Desinstalar ${APP_NAME}.lnk" "$INSTDIR\Uninstall.exe"
 
   ; Notify Windows Shell so taskbar, Start Menu, and Desktop icons refresh immediately
   System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
@@ -83,17 +84,17 @@ Section "!${APP_NAME} (Core Application)" SecCore
   WriteRegDWORD HKCU "${UNINSTALL_REG}" "EstimatedSize" "$0"
 SectionEnd
 
-Section "Desktop Shortcut" SecDesktop
+Section "Acceso directo en el escritorio" SecDesktop
   CreateShortCut "$DESKTOP\${APP_NAME}.lnk" "$INSTDIR\${APP_EXE}" "" "$INSTDIR\${APP_EXE}" 0
 SectionEnd
 
-Section "Windows Explorer Context Menu" SecContext
+Section "Menú contextual del Explorador" SecContext
   nsExec::ExecToLog 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\scripts\install-context-menu.ps1" -ExecutablePath "$INSTDIR\${APP_EXE}"'
 SectionEnd
 
-LangString DESC_SecCore ${LANG_ENGLISH} "Installs RustyRAR Desktop and CLI to your user Programs folder and adds RustyRAR to the Start Menu."
-LangString DESC_SecDesktop ${LANG_ENGLISH} "Creates a Desktop shortcut for quick access."
-LangString DESC_SecContext ${LANG_ENGLISH} "Adds 'Compress with RustyRAR', 'Extract Here', and 'Extract to Folder' to Windows Explorer right-click menus."
+LangString DESC_SecCore ${LANG_SPANISHINTERNATIONAL} "Instala NovaRustyrar (ventana y línea de comandos) en tu carpeta de usuario y lo agrega al menú Inicio."
+LangString DESC_SecDesktop ${LANG_SPANISHINTERNATIONAL} "Crea un acceso directo en el escritorio."
+LangString DESC_SecContext ${LANG_SPANISHINTERNATIONAL} "Agrega 'Comprimir con NovaRustyrar', 'Extraer aquí' y 'Extraer en una carpeta' al clic derecho del Explorador."
 
 !insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
   !insertmacro MUI_DESCRIPTION_TEXT ${SecCore} $(DESC_SecCore)
@@ -107,12 +108,13 @@ Section "Uninstall"
 
   Delete "$DESKTOP\${APP_NAME}.lnk"
   Delete "$SMPROGRAMS\${APP_NAME}\${APP_NAME}.lnk"
-  Delete "$SMPROGRAMS\${APP_NAME}\Uninstall ${APP_NAME}.lnk"
+  Delete "$SMPROGRAMS\${APP_NAME}\Desinstalar ${APP_NAME}.lnk"
   RMDir "$SMPROGRAMS\${APP_NAME}"
 
-  Delete "$INSTDIR\rustyrar-desktop.exe"
-  Delete "$INSTDIR\rustyrar.exe"
+  Delete "$INSTDIR\novarustyrar-desktop.exe"
+  Delete "$INSTDIR\novarustyrar.exe"
   Delete "$INSTDIR\README.md"
+  Delete "$INSTDIR\LICENSE"
   Delete "$INSTDIR\Uninstall.exe"
   Delete "$INSTDIR\scripts\install-context-menu.ps1"
   Delete "$INSTDIR\scripts\uninstall-context-menu.ps1"
